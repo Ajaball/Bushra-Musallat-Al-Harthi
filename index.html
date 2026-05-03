@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بشرى مسلط الحارثي | ملف الإنجاز الدراسي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Almarai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration (Navy & Gold Palette) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        almarai: ['"Almarai"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#1E3A8A',       /* Deep Navy Blue */
+                        navyLight: '#3B82F6',  /* Blue 500 */
+                        gold: '#F59E0B',       /* Amber/Gold */
+                        goldLight: '#FEF3C7',  /* Light Amber Background */
+                        darkText: '#1E293B',   /* Slate 800 */
+                        bgPage: '#F8FAFC',     /* Very Light Slate */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Almarai', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Smooth Fade In Animation */
+        .fade-in {
+            animation: fadeInOpacity 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        @keyframes fadeInOpacity {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Nav Link Styling */
+        .nav-link {
+            position: relative;
+            color: #CBD5E1; /* Slate 300 */
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #F59E0B; /* Gold */
+        }
+        .nav-link.active {
+            color: #F59E0B;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #F59E0B;
+            border-radius: 2px;
+        }
+
+        /* Custom Card Hover */
+        .academic-card {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .academic-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid #F59E0B;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.1);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Navy Blue) -->
+    <header class="bg-navy shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-12 h-12 rounded-lg bg-gold text-navy flex items-center justify-center font-bold text-2xl shadow-md">
+                        ب
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">بشرى مسلط الحارثي</h1>
+                        <p class="text-xs text-blue-200 mt-1 tracking-wide">ملف إنجاز دراسي</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse">
+                    <button onclick="switchTab('home')" class="nav-link active text-sm" data-target="home">الرئيسية</button>
+                    <button onclick="switchTab('qualifications')" class="nav-link text-sm" data-target="qualifications">المؤهلات العلمية</button>
+                    <button onclick="switchTab('achievements')" class="nav-link text-sm" data-target="achievements">أهم الإنجازات</button>
+                    <button onclick="switchTab('contact')" class="nav-link text-sm" data-target="contact">اتصل بي</button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-blue-900">
+            <div class="px-4 py-3 space-y-2">
+                <button onclick="switchTab('home'); closeMobileMenu()" class="block w-full text-right px-3 py-2 rounded-md text-white hover:bg-blue-800 hover:text-gold" data-target="home">الرئيسية</button>
+                <button onclick="switchTab('qualifications'); closeMobileMenu()" class="block w-full text-right px-3 py-2 rounded-md text-white hover:bg-blue-800 hover:text-gold" data-target="qualifications">المؤهلات العلمية</button>
+                <button onclick="switchTab('achievements'); closeMobileMenu()" class="block w-full text-right px-3 py-2 rounded-md text-white hover:bg-blue-800 hover:text-gold" data-target="achievements">أهم الإنجازات</button>
+                <button onclick="switchTab('contact'); closeMobileMenu()" class="block w-full text-right px-3 py-2 rounded-md text-white hover:bg-blue-800 hover:text-gold" data-target="contact">اتصل بي</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+        <section id="home" class="content-section block fade-in">
+            
+            <!-- Academic Info Banner -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-10 flex flex-col md:flex-row">
+                <div class="bg-navy text-white p-6 md:w-1/3 flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <i class="fas fa-graduation-cap text-7xl opacity-10 absolute -left-4 -bottom-4"></i>
+                    <img src="https://api.dicebear.com/7.x/initials/svg?seed=Bushra&backgroundColor=f59e0b&textColor=1e3a8a" alt="Avatar" class="w-24 h-24 rounded-full border-4 border-white mb-4 z-10 shadow-lg">
+                    <h2 class="text-2xl font-bold z-10">بشرى مسلط الحارثي</h2>
+                    <p class="text-gold font-bold mt-2 z-10">طالبة</p>
+                </div>
+                <div class="p-6 md:p-8 md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-navy flex items-center justify-center text-lg shrink-0">
+                            <i class="fas fa-id-badge"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-1">الرقم الدراسي</p>
+                            <p class="font-bold text-lg text-darkText">445112493</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-gold flex items-center justify-center text-lg shrink-0">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-1">إشراف الدكتورة</p>
+                            <p class="font-bold text-lg text-darkText">ساره بركاتي</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100 sm:col-span-2">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-lg shrink-0">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-1">الشعبة</p>
+                            <p class="font-bold text-darkText">اكتبي رقم الشعبة هنا</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <!-- About Me -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-navy mb-4 flex items-center gap-3">
+                        <i class="fas fa-user-graduate text-gold"></i> من أنا؟
+                    </h3>
+                    <p class="text-slate-600 leading-loose text-justify">
+                        طالبة متفانية ومحبة للتطور الأكاديمي والمهني. أسعى من خلال دراستي إلى بناء أساس معرفي متين وتطبيق ما أتعلمه في مشاريع عملية تعكس مهاراتي وقدراتي. أؤمن بأهمية العمل الجاد، وتنظيم الوقت، والمبادرة في بيئة التعلم. يهدف هذا الملف إلى توثيق مسيرتي التعليمية، وإبراز أهم الإنجازات التي حققتها تحت إشراف نخبة من المعلمات.
+                    </p>
+                    <button onclick="switchTab('achievements')" class="mt-6 bg-navy hover:bg-blue-900 text-white px-6 py-3 rounded-lg text-sm font-bold transition-colors shadow-md flex items-center gap-2">
+                        <span>الاطلاع على إنجازاتي</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+
+                <!-- Skills -->
+                <div class="bg-navy p-8 rounded-2xl shadow-sm text-white relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-gold opacity-20 rounded-full blur-2xl"></div>
+                    <h3 class="text-xl font-bold mb-6 border-b border-blue-800 pb-3">المهارات الشخصية</h3>
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">البحث العلمي والتنسيق</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">إدارة المشاريع الدراسية</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">إدارة المشاريع الجامعية</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">العمل ضمن فريق</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">حل المشكلات بأسلوب تحليلي</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-blue-50">تصميم العروض التقديمية</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. صفحة المؤهلات العلمية ==================== -->
+        <section id="qualifications" class="content-section hidden fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-3">المؤهلات العلمية</h2>
+                <div class="w-20 h-1 bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- التعليم الدراسي -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 academic-card">
+                    <div class="w-14 h-14 bg-navyLight/10 text-navyLight rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-darkText mb-2">التعليم</h3>
+                    <p class="text-gold font-bold text-sm mb-4">طالبة منتظمة</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        أدرس حالياً في المرحلة الدراسية، وأعمل على تطوير الجانب النظري والتطبيقي من خلال المقررات المختلفة وإنجاز التكاليف بدقة.
+                    </p>
+                </div>
+
+                <!-- الدورات التدريبية -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 academic-card">
+                    <div class="w-14 h-14 bg-gold/10 text-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-darkText mb-4">الدورات التدريبية</h3>
+                    <ul class="space-y-4">
+                        <li class="border-r-2 border-gold pr-3">
+                            <h4 class="font-bold text-sm text-slate-800">تطوير المهارات التقنية</h4>
+                            <p class="text-xs text-slate-500 mt-1">منصات التعليم الإلكتروني</p>
+                        </li>
+                        <li class="border-r-2 border-gold pr-3">
+                            <h4 class="font-bold text-sm text-slate-800">أساسيات البحث العلمي</h4>
+                            <p class="text-xs text-slate-500 mt-1">ورشة عمل تعليمية</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- الخبرات والمشاركات -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 academic-card md:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-darkText mb-4">الخبرات والمشاركات</h3>
+                    <ul class="space-y-4">
+                        <li class="border-r-2 border-green-500 pr-3">
+                            <h4 class="font-bold text-sm text-slate-800">المشاركة في الأنشطة الطلابية</h4>
+                            <p class="text-xs text-slate-500 mt-1">المساهمة في تنظيم فعاليات القسم</p>
+                        </li>
+                        <li class="border-r-2 border-green-500 pr-3">
+                            <h4 class="font-bold text-sm text-slate-800">مشاريع المقررات</h4>
+                            <p class="text-xs text-slate-500 mt-1">تسليم مشاريع بحثية وتطبيقية متميزة</p>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 3. صفحة أهم الإنجازات ==================== -->
+        <section id="achievements" class="content-section hidden fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-3">أهم الإنجازات الأكاديمية</h2>
+                <div class="w-20 h-1 bg-gold mx-auto rounded-full"></div>
+                <p class="text-slate-500 mt-4">مجموعة من التكاليف والمشاريع التي تم إنجازها خلال مسيرتي الدراسية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-shadow">
+                    <div class="bg-navy sm:w-1/3 flex items-center justify-center p-6 text-white text-5xl min-h-[150px]">
+                        <i class="fas fa-file-alt opacity-50"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-navy bg-blue-50 px-2 py-1 rounded inline-block w-max mb-2">بحث علمي</span>
+                        <h3 class="font-bold text-xl text-darkText mb-2">إعداد ورقة بحثية متكاملة</h3>
+                        <p class="text-slate-600 text-sm">بحث مفصل تم إعداده وفق المعايير الأكاديمية، يتضمن مراجع علمية موثوقة وتنسيق دقيق للمعلومات.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-shadow">
+                    <div class="bg-gold sm:w-1/3 flex items-center justify-center p-6 text-white text-5xl min-h-[150px]">
+                        <i class="fas fa-laptop-code opacity-80"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-gold bg-amber-50 px-2 py-1 rounded inline-block w-max mb-2">مشروع تقني</span>
+                        <h3 class="font-bold text-xl text-darkText mb-2">تصميم ملف الإنجاز (Portfolio)</h3>
+                        <p class="text-slate-600 text-sm">بناء وتصميم موقع شخصي احترافي لعرض السيرة الذاتية والأعمال الأكاديمية بطريقة منظمة وحديثة.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-shadow">
+                    <div class="bg-blue-500 sm:w-1/3 flex items-center justify-center p-6 text-white text-5xl min-h-[150px]">
+                        <i class="fas fa-project-diagram opacity-50"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded inline-block w-max mb-2">عمل جماعي</span>
+                        <h3 class="font-bold text-xl text-darkText mb-2">مشروع تخرج / مقرر</h3>
+                        <p class="text-slate-600 text-sm">المشاركة الفعالة ضمن فريق طلابي لإنتاج عرض تقديمي شامل وتحليل موضوع دراسي معقد.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-shadow">
+                    <div class="bg-slate-700 sm:w-1/3 flex items-center justify-center p-6 text-white text-5xl min-h-[150px]">
+                        <i class="fas fa-chart-line opacity-50"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-1 rounded inline-block w-max mb-2">تكليف عملي</span>
+                        <h3 class="font-bold text-xl text-darkText mb-2">خرائط مفاهيم وتحليل بيانات</h3>
+                        <p class="text-slate-600 text-sm">تصميم خرائط ذهنية ورسوم بيانية تلخص الفصول الدراسية وتسهل استرجاع المعلومات العلمية.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. صفحة اتصل بي ==================== -->
+        <section id="contact" class="content-section hidden fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-3">بيانات التواصل</h2>
+                <div class="w-20 h-1 bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-slate-100">
+                
+                <!-- Contact Info -->
+                <div class="bg-navy text-white p-10 md:w-5/12 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-gold rounded-full opacity-20"></div>
+                    <h3 class="text-2xl font-bold mb-8 relative z-10">للتواصل الأكاديمي</h3>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">
+                                <i class="fas fa-envelope text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-200 text-sm mb-1">البريد الإلكتروني</p>
+                                <p class="font-medium text-lg">s445112493@student.edu.sa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">
+                                <i class="fas fa-phone-alt text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-200 text-sm mb-1">رقم التواصل</p>
+                                <p class="font-medium text-lg" dir="ltr">+966 5X XXX XXXX</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-blue-800">
+                            <p class="text-blue-200 text-sm mb-4">مواقع التواصل الاجتماعي</p>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition-colors flex items-center justify-center">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition-colors flex items-center justify-center">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="p-10 md:w-7/12 bg-slate-50">
+                    <h3 class="text-2xl font-bold text-darkText mb-6">أرسل رسالة</h3>
+                    <form onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بنجاح.');" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">الاسم الكريم</label>
+                                <input type="text" placeholder="اكتب اسمك" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-300 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">البريد الإلكتروني</label>
+                                <input type="email" placeholder="example@mail.com" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-300 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition text-left" dir="ltr" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">نص الرسالة</label>
+                            <textarea rows="5" placeholder="اكتب استفسارك هنا..." class="w-full px-4 py-3 bg-white rounded-lg border border-slate-300 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition resize-none" required></textarea>
+                        </div>
+                        <button type="submit" class="bg-gold hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-lg transition shadow-md w-full sm:w-auto">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy border-t border-blue-900 py-6 mt-auto text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-blue-200 text-sm">
+                &copy; 1447هـ - تم تصميم هذا الموقع بواسطة الطالبة <span class="font-bold text-gold">بشرى مسلط الحارثي</span> - إشراف د. ساره بركاتي.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Navigation -->
+    <script>
+        function switchTab(targetId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+                section.classList.remove('fade-in');
+            });
+
+            const targetSection = document.getElementById(targetId);
+            if(targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+                // Trigger reflow to restart animation
+                void targetSection.offsetWidth;
+                targetSection.classList.add('fade-in');
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
